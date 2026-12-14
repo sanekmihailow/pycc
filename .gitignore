@@ -1,0 +1,11 @@
+.md/
+.venv/
+.temp/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.egg-info/
+.env
+*.csv
+!.env.example
+.DS_Store

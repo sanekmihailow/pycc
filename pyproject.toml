@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pycc"
+version = "0.1.0"
+description = "python cut column: trim, filter, sort, uniq, group and convert tabular data"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "openpyxl>=3.1",
+    "pydantic-settings>=2.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+pycc = "pycc.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pycc*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
