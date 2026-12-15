@@ -1,0 +1,26 @@
+# Firewall rules export -> 2 csv (zones, rules) -> one xlsx with a tab per csv.
+#   pycc run -c examples/firewall.yaml -i rules.csv
+input: rules.csv
+output: rules.xlsx              # tabs: «Зоны», «Маршруты (Правила)»
+delete_source: false
+
+steps:                          # shared steps, applied before splitting
+  - filter:
+      fields: {Rule Name: null}            # drop rows without a rule name
+
+sheets:
+  Зоны:
+    output: zones.csv                      # also save this tab as csv
+    steps:
+      - cut:
+          mode: keep
+          columns: [Destination Ports, Destination Zones, Rule Name, Source Zones]
+      - uniq
+      - sort: {by: [Rule Name]}
+  Маршруты (Правила):
+    output: routes.csv
+    steps:
+      - cut:
+          mode: keep
+          columns: [Rule Name, Enabled, Source Networks, Destination Networks, Destination Ports]
+      - sort: {by: [Rule Name]}

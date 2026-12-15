@@ -182,6 +182,22 @@ pycc[debug]: cut {'mode': 'keep', 'columns': ['Rule Name', 'Enabled']}: 4 rows x
 pycc[debug]: write stdout: format=csv sep=';' header=True table='Sheet1' 4 rows x 2 cols
 ```
 
+## Язык
+Сообщения, ошибки и `--help` выводятся на английском или русском. Язык выбирается в таком порядке (как в pyResolv):
+1. флаг `--lang {en,ru}`;
+2. окружение: `LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`;
+3. английский.
+```bash
+pycc --lang ru --help
+LANG=ru_RU.UTF-8 pycc -t cut -c nope -i rules.csv    # pycc: ошибка: колонка не найдена: 'nope' ...
+```
+Вывод `--debug` остаётся на английском. Переводы лежат в `po/ru.po` и компилируются в
+`pycc/locale/ru/LC_MESSAGES/pycc.mo`:
+```bash
+make pot   # собрать строки из кода в po/pycc.pot
+make mo    # скомпилировать po/ru.po (чистый Python, tools/msgfmt.py)
+```
+
 ## Тесты
 ```bash
 .venv/bin/pytest -q

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pycc"
-version = "0.1.0"
+version = "0.2.0"
 description = "python cut column: trim, filter, sort, uniq, group and convert tabular data"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -26,3 +26,6 @@ include = ["pycc*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+pycc = ["locale/*/LC_MESSAGES/*.mo"]

@@ -1,0 +1,19 @@
+# Rules straight from an API (stdin) -> statistics in xlsx.
+#   curl -s https://fw.example/api/rules.csv | pycc run -c examples/api.yaml -o stats.xlsx
+# no 'input' -> read stdin; no 'output' -> write stdout (or pass -o)
+sep: ","                        # API returns comma-separated csv
+out_sep: ";"                    # csv output (if any) with ';'
+
+steps:
+  - filter:
+      fields: ["Enabled=true", "Rule Name"]   # enabled rules with a name
+
+sheets:
+  Правила по зонам:
+    - uniq: {fields: [Source Zones], count: true}
+  Порты:
+    - uniq: {fields: [Destination Ports], count: true, min_count: 2}
+  Сети правил:
+    - cut: {columns: [Rule Name, Source Networks]}
+    - group: {by: [Rule Name], join_sep: "\n", count: true}
+    - sort: {by: [count], desc: true, numeric: true}

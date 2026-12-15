@@ -29,6 +29,10 @@ pycc/
   stages/      # cut, filter, sort, uniq, group, convert: чистые функции DataFrame -> DataFrame
   runner.py    # YAML-pipeline: steps + sheets, слияние приоритетов
   cleanup.py   # логика --del
+  i18n.py      # gettext: --lang > LANGUAGE/LC_ALL/LC_MESSAGES/LANG > English; переводит и argparse
+  locale/ru/LC_MESSAGES/pycc.mo   # скомпилированный каталог (коммитится)
+po/            # ru.po (перевод), pycc.pot (шаблон)
+tools/         # extract.py (сбор строк _()), msgfmt.py (.po -> .mo, чистый Python)
 tests/         # pytest
 ```
 - Стадии — чистые функции `(df, **params) -> df`, без операций ввода-вывода. Весь ввод-вывод находится в `io.py`.
@@ -44,9 +48,11 @@ Python 3.10+, pandas, openpyxl, pydantic-settings, PyYAML, pytest.
 python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
 .venv/bin/pytest -q
 .venv/bin/pycc --help
+make pot && make mo   # после изменения сообщений
 ```
 
 ## Соглашения
 - Документация в двух языках, как в pyResolv: `README.md` (English) и `README.ru.md` (русский), в начале каждого — строка переключения языка. При изменениях обновлять оба. Код и комментарии — на английском.
+- Все сообщения пользователю, ошибки и тексты `--help` оборачиваются в `_()` из `pycc.i18n`; форматирование через `%(name)s`, не f-строки. После изменений: перевод в `po/ru.po`, затем `make pot` и `make mo`; тесты проверяют полноту перевода, совпадение плейсхолдеров и актуальность `.mo`. Вывод `--debug` не переводится.
 - Для каждой стадии и для приоритета CLI > YAML > ENV нужны тесты.
 - `*.csv`, `.env` и `.md/` находятся в `.gitignore`. Тестовые данные генерируются в тестах (`tmp_path`), реальные выгрузки не коммитятся.

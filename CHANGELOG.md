@@ -1,8 +1,9 @@
 # Changelog
 
-## [Unreleased]
+## [0.2.0] - 2026-12-15
 ### Добавлено
 - `--env PATH`: указать файл настроек вместо `./.env`.
+- `--lang {en,ru}`: язык сообщений, ошибок и `--help` (как в pyResolv: флаг > `LANGUAGE`/`LC_ALL`/`LC_MESSAGES`/`LANG` > English). Перевод в `po/ru.po`, `make pot` / `make mo`.
 - README на двух языках: `README.md` (English) и `README.ru.md` (русский), как в pyResolv.
 
 ## [0.1.0] - 2026-12-14

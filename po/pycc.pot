@@ -1,0 +1,292 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: pycc/cleanup.py:21
+msgid "pycc: skip delete of %(path)s (it is an output)"
+msgstr ""
+
+#: pycc/cleanup.py:27
+msgid "pycc: deleted %(path)s"
+msgstr ""
+
+#: pycc/cli.py:114
+msgid "pycc (python cut column): cut, filter, sort, uniq, group, convert tables. Priority: CLI > YAML > ENV(.env). YAML pipeline: 'pycc run -c FILE'."
+msgstr ""
+
+#: pycc/cli.py:118
+msgid "stage(s), comma-separated, run in order: %(types)s"
+msgstr ""
+
+#: pycc/cli.py:121
+msgid "same as --columns"
+msgstr ""
+
+#: pycc/cli.py:123
+msgid "show program's version number and exit"
+msgstr ""
+
+#: pycc/cli.py:131
+msgid "Run a YAML pipeline. CLI flags override YAML for every step that uses them."
+msgstr ""
+
+#: pycc/cli.py:133
+msgid "pipeline YAML file"
+msgstr ""
+
+#: pycc/cli.py:135
+msgid "delete per-sheet files (sheets.*.output) after the main output is written"
+msgstr ""
+
+#: pycc/cli.py:146
+msgid "unknown --type %(bad)s; available: %(types)s"
+msgstr ""
+
+#: pycc/cli.py:221
+msgid "pycc: error: %(error)s"
+msgstr ""
+
+#: pycc/cli.py:29
+msgid "settings file to use instead of ./.env"
+msgstr ""
+
+#: pycc/cli.py:31
+msgid "message language (default: from LANGUAGE/LC_ALL/LC_MESSAGES/LANG, else English)"
+msgstr ""
+
+#: pycc/cli.py:33
+msgid "input/output"
+msgstr ""
+
+#: pycc/cli.py:35
+msgid "input file (default: stdin); repeat to process several files, each becomes its own xlsx sheet named after the file"
+msgstr ""
+
+#: pycc/cli.py:37
+msgid "output file (default: stdout)"
+msgstr ""
+
+#: pycc/cli.py:40
+msgid "input format (default: by extension, stdin = csv)"
+msgstr ""
+
+#: pycc/cli.py:42
+msgid "output format (default: by extension, stdout = csv)"
+msgstr ""
+
+#: pycc/cli.py:44
+msgid "input has a header row (default: yes); --no-header selects columns by number"
+msgstr ""
+
+#: pycc/cli.py:46
+msgid "separator for csv and txt, input and output (unset: csv ';', txt whitespace; 'auto' sniffs , ; tab | in csv input)"
+msgstr ""
+
+#: pycc/cli.py:49
+msgid "output separator (default: same as --sep)"
+msgstr ""
+
+#: pycc/cli.py:50
+msgid "text encoding (default utf-8)"
+msgstr ""
+
+#: pycc/cli.py:51
+msgid "input xlsx sheet name or number"
+msgstr ""
+
+#: pycc/cli.py:53
+msgid "verbose diagnostics to stderr (params, row counts, timings, traceback)"
+msgstr ""
+
+#: pycc/cli.py:56
+msgid "delete the input file after a successful write"
+msgstr ""
+
+#: pycc/cli.py:61
+msgid "keep or drop the listed columns"
+msgstr ""
+
+#: pycc/cli.py:63
+msgid "column name or number/range (repeatable, comma-separated)"
+msgstr ""
+
+#: pycc/cli.py:66
+msgid "'F' (not empty), '!F' (empty), 'F=v', 'F!=v', 'F~re', 'F!~re'"
+msgstr ""
+
+#: pycc/cli.py:68
+msgid "how '=' compares values (default exact)"
+msgstr ""
+
+#: pycc/cli.py:70
+msgid "ignore letter case"
+msgstr ""
+
+#: pycc/cli.py:73
+msgid "sort by these columns"
+msgstr ""
+
+#: pycc/cli.py:75
+msgid "sort in descending order"
+msgstr ""
+
+#: pycc/cli.py:76
+msgid "numeric sort"
+msgstr ""
+
+#: pycc/cli.py:79
+msgid "key columns for uniq (default: all)"
+msgstr ""
+
+#: pycc/cli.py:81
+msgid "uniq/group: add a row count column"
+msgstr ""
+
+#: pycc/cli.py:82
+msgid "name of the count column (default 'count')"
+msgstr ""
+
+#: pycc/cli.py:83
+msgid "uniq --count: drop rows with smaller count"
+msgstr ""
+
+#: pycc/cli.py:86
+msgid "group by these columns"
+msgstr ""
+
+#: pycc/cli.py:87
+msgid "separator for joined values (default ', ')"
+msgstr ""
+
+#: pycc/columns.py:37
+msgid "column not found: %(spec)r; available: %(cols)s"
+msgstr ""
+
+#: pycc/columns.py:47
+msgid "column number %(pos)s out of range 1..%(n)s"
+msgstr ""
+
+#: pycc/config.py:82
+msgid "env file not found: %(path)s"
+msgstr ""
+
+#: pycc/io.py:112
+msgid "pycc: warning: read 1 column with sep=%(sep)r, but the data looks %(guess)r-separated. Set it: --sep '%(guess)s' | SEP=%(guess)s in .env | sep: \"%(guess)s\" in YAML (or --sep auto)"
+msgstr ""
+
+#: pycc/io.py:44
+msgid "unknown format %(fmt)r; expected one of %(formats)s"
+msgstr ""
+
+#: pycc/runner.py:105
+msgid "sheet %(name)r: unknown keys %(unknown)s; allowed: ['output', 'steps']"
+msgstr ""
+
+#: pycc/runner.py:121
+msgid "%(path)s: not a valid YAML pipeline: %(error)s. Data files go to -i, the YAML config to -c"
+msgstr ""
+
+#: pycc/runner.py:125
+msgid "%(path)s: not a YAML pipeline (got %(type)s, expected a mapping or a list of steps). Looks like a data file? Pass data with -i: pycc run -c pipeline.yaml -i %(path)s"
+msgstr ""
+
+#: pycc/runner.py:172
+msgid "run takes one input; several -i are for 'pycc -t ...'"
+msgstr ""
+
+#: pycc/runner.py:198
+msgid "pycc: warning: delete_intermediate ignored: no 'output', the sheet files are the result"
+msgstr ""
+
+#: pycc/runner.py:60
+msgid "step %(name)r: parameters must be a mapping"
+msgstr ""
+
+#: pycc/runner.py:62
+msgid "invalid step: %(raw)r (expected 'name' or {name: {...}})"
+msgstr ""
+
+#: pycc/runner.py:65
+msgid "unknown step %(name)r; available: %(steps)s"
+msgstr ""
+
+#: pycc/runner.py:69
+msgid "step %(name)r: unknown parameters %(unknown)s; allowed: %(allowed)s"
+msgstr ""
+
+#: pycc/runner.py:81
+msgid "pipeline must be a mapping or a list of steps"
+msgstr ""
+
+#: pycc/runner.py:84
+msgid "unknown pipeline keys %(unknown)s; allowed: %(allowed)s"
+msgstr ""
+
+#: pycc/runner.py:94
+msgid "sheets list items need 'name' and 'steps'"
+msgstr ""
+
+#: pycc/runner.py:99
+msgid "'sheets' must be a mapping or a list"
+msgstr ""
+
+#: pycc/stages/cut.py:18
+msgid "unknown cut mode %(mode)r; expected keep|drop"
+msgstr ""
+
+#: pycc/stages/group.py:21
+msgid "group: 'by' is required"
+msgstr ""
+
+#: argparse
+msgid "usage: "
+msgstr ""
+
+#: argparse
+msgid "options"
+msgstr ""
+
+#: argparse
+msgid "positional arguments"
+msgstr ""
+
+#: argparse
+msgid "show this help message and exit"
+msgstr ""
+
+#: argparse
+msgid "%(prog)s: error: %(message)s\n"
+msgstr ""
+
+#: argparse
+msgid "the following arguments are required: %s"
+msgstr ""
+
+#: argparse
+msgid "unrecognized arguments: %s"
+msgstr ""
+
+#: argparse
+msgid "invalid choice: %(value)r (choose from %(choices)s)"
+msgstr ""
+
+#: argparse
+msgid "argument %(argument_name)s: %(message)s"
+msgstr ""
+
+#: argparse
+msgid "expected one argument"
+msgstr ""
+
+#: argparse
+msgid "invalid %(type)s value: %(value)r"
+msgstr ""
+
+#: argparse
+msgid "ambiguous option: %(option)s could match %(matches)s"
+msgstr ""
+
+#: argparse
+msgid " (default: %(default)s)"
+msgstr ""
